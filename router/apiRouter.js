@@ -1,0 +1,17 @@
+import { Router } from 'express';
+import * as categories from '../controllers/categoryController.js';
+import * as products from '../controllers/productController.js';
+const router = Router();
+router.get('/categories', categories.listCategories);
+router.get('/categories/:id', categories.getCategory);
+router.post('/categories', categories.createCategory);
+router.put('/categories/:id', categories.updateCategory);
+router.patch('/categories/:id', categories.updateCategory);
+router.delete('/categories/:id', categories.deleteCategory);
+router.get('/products', products.listProducts);
+router.get('/products/:id', products.getProduct);
+router.post('/products', products.createProduct);
+router.put('/products/:id', products.updateProduct);
+router.patch('/products/:id', products.updateProduct);
+router.delete('/products/:id', products.deleteProduct);
+export default router;
