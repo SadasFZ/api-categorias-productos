@@ -16,6 +16,7 @@ API para administrar productos organizados por categorías. Usa Node.js, Express
 4. En esta carpeta, ejecuta `pnpm install` (o `npm install` si usas npm).
 5. Inicia la API con `pnpm dev` para desarrollo o `pnpm start` para ejecución normal (con npm, usa `npm run dev` o `npm start`).
 6. Abre `http://localhost:3000`; `GET /api` muestra los recursos disponibles.
+7. Abre `http://localhost:3000/api/docs` para consultar y probar los endpoints en Swagger UI.
 
 Al arrancar, Sequelize se conecta y crea las tablas si no existen. `sequelize.sync()` se usa para este ejercicio; en producción se recomienda emplear migraciones.
 
@@ -35,6 +36,8 @@ Todas las rutas usan el prefijo `/api`. Los IDs deben ser enteros positivos. Las
 | POST | `/products` | Crear producto |
 | PUT/PATCH | `/products/:id` | Actualizar producto |
 | DELETE | `/products/:id` | Eliminar producto |
+
+La especificación OpenAPI que utiliza Swagger UI está en `docs/openapi.json`.
 
 ### Ejemplos JSON
 

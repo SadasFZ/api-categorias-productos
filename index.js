@@ -1,5 +1,7 @@
 import express from 'express';
 import cors from 'cors';
+import swaggerUi from 'swagger-ui-express';
+import { readFileSync } from 'node:fs';
 import { PORT } from './config/config.js';
 import { sequelize } from './db/conexion.js';
 import './models/CategoryModel.js';
@@ -7,8 +9,10 @@ import './models/ProductModel.js';
 import apiRouter from './router/apiRouter.js';
 
 const app = express();
+const swaggerDocument = JSON.parse(readFileSync(new URL('./docs/openapi.json', import.meta.url), 'utf8'));
 app.use(cors());
 app.use(express.json());
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 app.get('/', (_req, res) => res.json({ message: 'API REST de categorías y productos', docs: '/api' }));
 app.get('/api', (_req, res) => res.json({ endpoints: { categories: '/api/categories', products: '/api/products' } }));
 app.use('/api', apiRouter);
